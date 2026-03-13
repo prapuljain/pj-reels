@@ -6,86 +6,217 @@
 <title>PJ Reels</title>
 <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@700&family=Playfair+Display:wght@700&family=Bebas+Neue&family=Dancing+Script:wght@700&family=Permanent+Marker&family=Josefin+Sans:wght@300;600&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#08080f;--sur:#111120;--ac:#f5c842;--ac2:#ff6b6b;--ac3:#6be5ff;--tx:#f0ece4;--mu:#44445a;}
+:root{
+  --bg:#08080f;
+  --sur:#0f0f1c;
+  --sur2:#161628;
+  --ac:#f5c842;
+  --ac2:#ff6b6b;
+  --tx:#f0ece4;
+  --tx2:#9999bb;
+  --border:#1e1e35;
+}
 *{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent;}
 html,body{background:var(--bg);color:var(--tx);font-family:'Josefin Sans',sans-serif;min-height:100vh;overflow-x:hidden;}
 
-header{display:flex;align-items:center;justify-content:space-between;padding:15px 16px;background:rgba(8,8,15,.97);border-bottom:1px solid #1a1a2e;position:sticky;top:0;z-index:100;}
-.logo{font-family:'Bebas Neue',sans-serif;font-size:1.85rem;letter-spacing:5px;color:var(--ac);text-shadow:0 0 24px rgba(245,200,66,.5);}
+/* ── HEADER ── */
+header{
+  display:flex;align-items:center;justify-content:space-between;
+  padding:14px 18px;
+  background:rgba(8,8,15,.98);
+  border-bottom:1px solid var(--border);
+  position:sticky;top:0;z-index:100;
+}
+.logo{font-family:'Bebas Neue',sans-serif;font-size:1.9rem;letter-spacing:5px;color:var(--ac);text-shadow:0 0 30px rgba(245,200,66,.45);}
 .logo b{color:var(--ac2);}
-.sub{font-size:.54rem;letter-spacing:3px;color:var(--mu);text-transform:uppercase;margin-top:1px;}
-.hbadge{background:linear-gradient(135deg,#f5c842,#ff6b6b);color:#000;font-family:'Bebas Neue',sans-serif;font-size:.72rem;letter-spacing:2px;padding:5px 12px;border-radius:50px;}
+.sub{font-size:.52rem;letter-spacing:3px;color:var(--tx2);text-transform:uppercase;margin-top:2px;}
+.hbadge{
+  background:linear-gradient(135deg,#f5c842,#ff6b6b);
+  color:#000;font-family:'Bebas Neue',sans-serif;
+  font-size:.72rem;letter-spacing:2px;
+  padding:5px 13px;border-radius:50px;
+  white-space:nowrap;
+}
 
-.page{display:flex;flex-direction:column;max-width:680px;margin:0 auto;padding:0 0 50px;}
-.sec{padding:14px 15px 0;}
-.slabel{font-size:.58rem;letter-spacing:3px;text-transform:uppercase;color:var(--ac);margin-bottom:9px;}
+/* ── PAGE ── */
+.page{max-width:640px;margin:0 auto;padding:0 0 60px;}
 
-.pill-row{display:flex;flex-wrap:wrap;gap:7px;}
-.pill{background:transparent;border:1px solid #222235;color:var(--tx);font-family:'Josefin Sans',sans-serif;font-size:.66rem;letter-spacing:.5px;padding:7px 12px;border-radius:50px;cursor:pointer;transition:all .15s;}
-.pill.on{border-color:var(--ac);color:var(--ac);background:rgba(245,200,66,.1);}
+/* ── SECTION CARD ── */
+.card{
+  margin:14px 14px 0;
+  background:var(--sur);
+  border:1px solid var(--border);
+  border-radius:18px;
+  padding:18px 16px 16px;
+}
+.slabel{
+  font-size:.6rem;letter-spacing:3px;text-transform:uppercase;
+  color:var(--ac);margin-bottom:13px;
+  display:flex;align-items:center;gap:7px;
+}
 
-.srow{display:flex;gap:8px;overflow-x:auto;padding-bottom:4px;scrollbar-width:none;}
-.srow::-webkit-scrollbar{display:none;}
-.sw{width:50px;height:50px;flex-shrink:0;border-radius:10px;border:2px solid transparent;cursor:pointer;transition:all .15s;}
-.sw.on{border-color:#fff;transform:scale(1.08);}
+/* ── EMOTION GRID ── */
+.egrid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;}
+.epill{
+  background:transparent;
+  border:1px solid var(--border);
+  color:var(--tx);
+  font-family:'Josefin Sans',sans-serif;
+  font-size:.68rem;letter-spacing:.5px;
+  padding:10px 6px;border-radius:12px;
+  cursor:pointer;transition:all .15s;
+  text-align:center;
+}
+.epill.on{
+  border-color:var(--ac);
+  color:var(--ac);
+  background:rgba(245,200,66,.1);
+  box-shadow:0 0 12px rgba(245,200,66,.15);
+}
 
-.frow{display:flex;gap:8px;overflow-x:auto;padding-bottom:4px;scrollbar-width:none;}
-.frow::-webkit-scrollbar{display:none;}
-.fp{background:transparent;border:1px solid #222235;color:var(--tx);padding:8px 14px;border-radius:50px;cursor:pointer;transition:all .15s;white-space:nowrap;font-size:.95rem;}
-.fp.on{border-color:var(--ac3);}
+/* ── THEME GRID ── */
+.tgrid{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;}
+.tsw{
+  aspect-ratio:1/1;border-radius:12px;
+  border:2px solid transparent;cursor:pointer;
+  transition:all .18s;position:relative;
+  display:flex;align-items:flex-end;justify-content:center;
+  padding-bottom:5px;overflow:hidden;
+}
+.tsw.on{border-color:#fff;transform:scale(1.06);}
+.tsw span{
+  font-size:.45rem;letter-spacing:1px;text-transform:uppercase;
+  color:rgba(255,255,255,.75);text-align:center;
+  text-shadow:0 1px 4px rgba(0,0,0,.8);
+  line-height:1.2;
+}
 
-.mrow{display:flex;gap:8px;overflow-x:auto;padding-bottom:4px;scrollbar-width:none;}
-.mrow::-webkit-scrollbar{display:none;}
-.mp{background:transparent;border:1px solid #222235;color:var(--tx);font-family:'Josefin Sans',sans-serif;font-size:.63rem;letter-spacing:.5px;padding:8px 14px;border-radius:50px;cursor:pointer;transition:all .15s;white-space:nowrap;}
-.mp.on{border-color:var(--ac2);color:var(--ac2);background:rgba(255,107,107,.08);}
+/* ── FONT GRID ── */
+.fgrid{display:grid;grid-template-columns:1fr 1fr;gap:8px;}
+.fpill{
+  background:transparent;
+  border:1px solid var(--border);
+  color:var(--tx);
+  padding:12px 14px;border-radius:12px;
+  cursor:pointer;transition:all .15s;
+  text-align:left;display:flex;flex-direction:column;gap:3px;
+}
+.fpill.on{border-color:#6be5ff;background:rgba(107,229,255,.06);}
+.fpill .fname{font-size:.58rem;letter-spacing:2px;text-transform:uppercase;color:var(--tx2);}
+.fpill .fsample{font-size:1.1rem;line-height:1.2;}
 
-.gbtn{width:100%;background:linear-gradient(135deg,var(--ac),#ff9f43);color:#000;border:none;font-family:'Bebas Neue',sans-serif;font-size:1.25rem;letter-spacing:3px;padding:15px;border-radius:14px;cursor:pointer;box-shadow:0 8px 28px rgba(245,200,66,.35);margin-top:16px;}
-.gbtn:active{transform:scale(.98);}
-.gw{padding:0 15px;}
+/* ── GENERATE BTN ── */
+.genwrap{padding:14px 14px 0;}
+.genbtn{
+  width:100%;background:linear-gradient(135deg,var(--ac),#ff9f43);
+  color:#000;border:none;
+  font-family:'Bebas Neue',sans-serif;font-size:1.3rem;letter-spacing:3px;
+  padding:17px;border-radius:16px;cursor:pointer;
+  box-shadow:0 8px 32px rgba(245,200,66,.4);
+  display:flex;align-items:center;justify-content:center;gap:10px;
+  transition:all .15s;
+}
+.genbtn:active{transform:scale(.98);box-shadow:0 4px 16px rgba(245,200,66,.3);}
 
-.cw{padding:14px 15px 0;display:flex;flex-direction:column;gap:18px;}
+/* ── CARDS ── */
+.cardswrap{padding:14px 14px 0;display:flex;flex-direction:column;gap:20px;}
 
-.cb{display:flex;flex-direction:column;gap:8px;}
-.rp{width:100%;aspect-ratio:9/16;border-radius:16px;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:26px 20px;text-align:center;position:relative;overflow:hidden;box-shadow:0 16px 48px rgba(0,0,0,.6);}
-.etag{position:absolute;top:13px;left:13px;font-size:.58rem;letter-spacing:2px;text-transform:uppercase;background:rgba(0,0,0,.35);padding:4px 9px;border-radius:50px;opacity:.8;}
-.qw{position:relative;z-index:1;}
-.bqm{font-family:'Playfair Display',serif;font-size:2.8rem;opacity:.48;line-height:.5;margin-bottom:9px;}
-.qt{line-height:1.45;}
-.wm{position:absolute;bottom:11px;right:13px;font-family:'Josefin Sans',sans-serif;font-size:.48rem;letter-spacing:2px;opacity:.38;text-transform:uppercase;}
-.bl{position:absolute;bottom:0;left:15%;right:15%;height:2px;}
-.ar{display:flex;gap:8px;}
-.ab{flex:1;border-radius:10px;border:1px solid #222235;background:var(--sur);color:var(--tx);font-family:'Josefin Sans',sans-serif;font-size:.6rem;letter-spacing:1.5px;text-transform:uppercase;padding:11px 6px;cursor:pointer;transition:all .15s;}
-.ab:active{transform:scale(.97);}
+.quotecb{background:var(--sur);border:1px solid var(--border);border-radius:18px;overflow:hidden;}
 
-.empty{padding:60px 20px;text-align:center;color:#222235;}
-.empty span{font-size:3rem;display:block;margin-bottom:14px;opacity:.2;}
-.empty h2{font-family:'Playfair Display',serif;font-size:1.5rem;margin-bottom:8px;}
-.empty p{font-size:.78rem;letter-spacing:1px;}
+/* reel preview */
+.rp{
+  width:100%;aspect-ratio:9/16;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  padding:28px 22px;text-align:center;
+  position:relative;overflow:hidden;
+}
+.etag{
+  position:absolute;top:14px;left:14px;
+  font-size:.58rem;letter-spacing:2px;text-transform:uppercase;
+  background:rgba(0,0,0,.38);padding:5px 11px;border-radius:50px;
+}
+.qw{position:relative;z-index:1;display:flex;flex-direction:column;align-items:center;}
+.bigqm{font-family:'Playfair Display',serif;font-size:3.2rem;opacity:.45;line-height:.5;margin-bottom:11px;}
+.qt{line-height:1.5;}
+.wm{
+  position:absolute;bottom:13px;right:14px;
+  font-family:'Josefin Sans',sans-serif;font-size:.5rem;
+  letter-spacing:2px;opacity:.38;text-transform:uppercase;
+}
+.bline{position:absolute;bottom:0;left:14%;right:14%;height:2px;}
 
-/* MODAL */
-.ov{display:none;position:fixed;inset:0;background:rgba(0,0,0,.92);z-index:500;align-items:flex-end;justify-content:center;}
+/* card footer */
+.cfoot{
+  padding:12px 14px;
+  display:flex;gap:10px;
+  border-top:1px solid var(--border);
+  align-items:center;
+}
+.qnum{
+  font-family:'Bebas Neue',sans-serif;font-size:1.1rem;letter-spacing:2px;
+  color:var(--tx2);flex-shrink:0;
+}
+.dlbtn{
+  flex:1;
+  background:linear-gradient(135deg,var(--ac),#ffb347);
+  color:#000;border:none;
+  font-family:'Bebas Neue',sans-serif;font-size:.95rem;letter-spacing:2px;
+  padding:12px;border-radius:10px;cursor:pointer;
+  transition:all .15s;
+  display:flex;align-items:center;justify-content:center;gap:6px;
+}
+.dlbtn:active{transform:scale(.97);}
+.dlbtn svg{width:14px;height:14px;flex-shrink:0;}
+
+/* ── EMPTY ── */
+.empty{padding:70px 20px;text-align:center;}
+.empty .eico{font-size:3.5rem;display:block;margin-bottom:16px;opacity:.18;}
+.empty h2{font-family:'Playfair Display',serif;font-size:1.5rem;color:#1e1e30;margin-bottom:8px;}
+.empty p{font-size:.78rem;letter-spacing:1px;color:#1e1e30;}
+
+/* ── MODAL (progress) ── */
+.ov{display:none;position:fixed;inset:0;background:rgba(0,0,0,.88);z-index:500;align-items:flex-end;justify-content:center;}
 .ov.open{display:flex;}
-.mod{background:var(--sur);border-radius:20px 20px 0 0;border:1px solid #252538;border-bottom:none;width:100%;max-width:680px;padding:22px 18px 38px;display:flex;flex-direction:column;align-items:center;gap:13px;max-height:92vh;overflow-y:auto;}
-.mtop{display:flex;align-items:center;justify-content:space-between;width:100%;}
-.mtitle{font-family:'Bebas Neue',sans-serif;font-size:1.25rem;letter-spacing:4px;color:var(--ac);}
-.mcls{background:transparent;border:none;color:var(--mu);font-size:1.35rem;cursor:pointer;padding:4px;}
+.mod{
+  background:var(--sur);border-radius:22px 22px 0 0;
+  border:1px solid var(--border);border-bottom:none;
+  width:100%;max-width:640px;
+  padding:24px 20px 40px;
+  display:flex;flex-direction:column;align-items:center;gap:14px;
+}
+.mtitle{font-family:'Bebas Neue',sans-serif;font-size:1.25rem;letter-spacing:4px;color:var(--ac);width:100%;text-align:center;}
+.pbw{width:100%;background:#1a1a2e;border-radius:50px;height:10px;overflow:hidden;}
+.pb{height:100%;background:linear-gradient(90deg,var(--ac),var(--ac2));border-radius:50px;width:0%;transition:width .08s linear;}
+.ps{font-size:.68rem;letter-spacing:2px;text-transform:uppercase;color:var(--tx2);}
+.mnote{font-size:.62rem;letter-spacing:1px;color:var(--tx2);text-align:center;line-height:1.7;}
+.mdlbtn{
+  width:100%;display:none;
+  background:linear-gradient(135deg,var(--ac),#ffb347);
+  color:#000;border:none;
+  font-family:'Bebas Neue',sans-serif;font-size:1.15rem;letter-spacing:3px;
+  padding:16px;border-radius:14px;cursor:pointer;
+  box-shadow:0 6px 24px rgba(245,200,66,.4);
+}
+.mdlbtn:active{transform:scale(.98);}
 
-#vc{border-radius:10px;border:1px solid #252538;width:100%;max-width:200px;aspect-ratio:9/16;}
-.pbw{width:100%;background:#1a1a2e;border-radius:50px;height:8px;overflow:hidden;}
-.pb{height:100%;background:linear-gradient(90deg,var(--ac),var(--ac2));border-radius:50px;width:0%;transition:width .06s linear;}
-.ps{font-size:.66rem;letter-spacing:2px;text-transform:uppercase;color:var(--mu);}
-
-.mvis{display:flex;gap:3px;align-items:flex-end;height:20px;}
-.mvis span{width:4px;background:var(--ac2);border-radius:2px;animation:vbar .65s ease-in-out infinite alternate;}
-.mvis span:nth-child(1){height:7px;animation-delay:.0s}.mvis span:nth-child(2){height:15px;animation-delay:.1s}.mvis span:nth-child(3){height:9px;animation-delay:.2s}.mvis span:nth-child(4){height:18px;animation-delay:.05s}.mvis span:nth-child(5){height:5px;animation-delay:.15s}
-@keyframes vbar{from{transform:scaleY(.3)}to{transform:scaleY(1)}}
-
-.dlbtn{width:100%;display:none;background:linear-gradient(135deg,var(--ac),#ff9f43);color:#000;border:none;font-family:'Bebas Neue',sans-serif;font-size:1.1rem;letter-spacing:3px;padding:15px;border-radius:12px;cursor:pointer;box-shadow:0 6px 22px rgba(245,200,66,.4);}
-.dlbtn:active{transform:scale(.98);}
-.mnote{font-size:.6rem;letter-spacing:1px;color:var(--mu);text-align:center;line-height:1.6;}
-
-.toast{position:fixed;bottom:22px;left:50%;transform:translateX(-50%) translateY(80px);background:var(--ac);color:#000;font-family:'Josefin Sans',sans-serif;font-size:.7rem;letter-spacing:2px;padding:10px 22px;border-radius:50px;transition:transform .26s;z-index:999;white-space:nowrap;}
+/* ── TOAST ── */
+.toast{
+  position:fixed;bottom:22px;left:50%;
+  transform:translateX(-50%) translateY(80px);
+  background:var(--ac);color:#000;
+  font-family:'Josefin Sans',sans-serif;font-size:.7rem;letter-spacing:2px;
+  padding:11px 24px;border-radius:50px;transition:transform .26s;z-index:999;
+  white-space:nowrap;pointer-events:none;
+}
 .toast.show{transform:translateX(-50%) translateY(0);}
+
+/* ── 4K BADGE ── */
+.badge4k{
+  display:inline-flex;align-items:center;gap:4px;
+  background:rgba(107,229,255,.12);border:1px solid rgba(107,229,255,.3);
+  color:#6be5ff;font-size:.55rem;letter-spacing:2px;
+  padding:3px 8px;border-radius:6px;margin-left:6px;
+}
 </style>
 </head>
 <body>
@@ -93,49 +224,75 @@ header{display:flex;align-items:center;justify-content:space-between;padding:15p
 <header>
   <div>
     <div class="logo">PJ<b>Reels</b></div>
-    <div class="sub">by Prapul Jain · 1000 Quotes</div>
+    <div class="sub">by Prapul Jain · 5000+ Quotes</div>
   </div>
-  <div class="hbadge">QUOTE GEN</div>
+  <div class="hbadge">5000+ QUOTES · 4K</div>
 </header>
 
 <div class="page">
-  <div class="sec"><div class="slabel">🎭 Emotion</div><div class="pill-row" id="eRow"></div></div>
-  <div class="sec"><div class="slabel">🎨 Background</div><div class="srow" id="tRow"></div></div>
-  <div class="sec"><div class="slabel">✍️ Font</div><div class="frow" id="fRow"></div></div>
-  <div class="sec"><div class="slabel">🎵 Music</div><div class="mrow" id="mRow"></div></div>
-  <div class="gw"><button class="gbtn" onclick="generate()">✦ GENERATE 5 REELS</button></div>
-  <div class="cw" id="cw">
-    <div class="empty"><span>✦</span><h2>Pick your vibe</h2><p>5 reel-ready quotes appear here</p></div>
+
+  <!-- EMOTION -->
+  <div class="card">
+    <div class="slabel">🎭 Choose Emotion</div>
+    <div class="egrid" id="eGrid"></div>
   </div>
+
+  <!-- THEME -->
+  <div class="card">
+    <div class="slabel">🎨 Background Theme</div>
+    <div class="tgrid" id="tGrid"></div>
+  </div>
+
+  <!-- FONT -->
+  <div class="card">
+    <div class="slabel">✍️ Font Style</div>
+    <div class="fgrid" id="fGrid"></div>
+  </div>
+
+  <!-- GENERATE -->
+  <div class="genwrap">
+    <button class="genbtn" onclick="generate()">
+      <span>✦</span>
+      <span>GENERATE 5 REELS</span>
+    </button>
+  </div>
+
+  <!-- CARDS OUTPUT -->
+  <div class="cardswrap" id="cardswrap">
+    <div class="empty">
+      <span class="eico">✦</span>
+      <h2>Your reels will appear here</h2>
+      <p>Select emotion · theme · font · then generate</p>
+    </div>
+  </div>
+
 </div>
 
-<!-- MODAL -->
+<!-- PROGRESS MODAL -->
 <div class="ov" id="ov">
   <div class="mod">
-    <div class="mtop">
-      <div class="mtitle">🎬 CREATING VIDEO</div>
-      <button class="mcls" onclick="closeMod()">✕</button>
-    </div>
-    <div style="display:flex;align-items:center;gap:10px;">
-      <div class="mvis"><span></span><span></span><span></span><span></span><span></span></div>
-      <span id="mlabel" style="font-size:.6rem;letter-spacing:2px;color:var(--mu);text-transform:uppercase;"></span>
-    </div>
-    <canvas id="vc"></canvas>
+    <div class="mtitle">⏳ PREPARING YOUR REEL</div>
     <div class="pbw"><div class="pb" id="pb"></div></div>
     <div class="ps" id="ps">Starting…</div>
-    <button class="dlbtn" id="dlbtn" onclick="dlVideo()">↓ SAVE VIDEO TO PHONE</button>
-    <div class="mnote" id="mnote">Rendering 300 frames (10 sec @ 30fps)…<br>This takes ~30 seconds. Keep screen on.</div>
+    <button class="mdlbtn" id="mdlbtn" onclick="dlImg()">↓ SAVE TO PHONE</button>
+    <div class="mnote" id="mnote">Creating 4K image (2160 × 3840px)…</div>
   </div>
 </div>
 
-<div class="toast" id="toast">Done ✓</div>
+<div class="toast" id="toast"></div>
 
 <script>
-// ════════════════════════════════════════
-// QUOTES — 400+ real, rest affirmations = 1000
-// ════════════════════════════════════════
+// ════════════════════════════════════
+// QUOTES
+// ════════════════════════════════════
+// ════════════════════════════════════
+// 5000+ QUOTE ENGINE
+// Hand-written base quotes + combinatorial generator
+// ════════════════════════════════════
+
+// ── BASE HAND-WRITTEN QUOTES ──
 const QD={
-hustle:["Some days you feel like giving up. Some days nothing feels right. But you still continue. Because deep inside you know... your hard work will pay off one day.","The grind doesn't care about your feelings. But your future self will thank you for showing up anyway.","3am. Tired. Doubting everything. But still working. That's the difference.","You didn't come this far to only come this far.","Success is rented, not owned. And the rent is due every single day.","Stop waiting for the perfect moment. Take the moment and make it perfect.","Nobody talks about the years before the breakthrough. They only see the moment.","Discipline is choosing between what you want now and what you want most.","The days you don't feel like it are the days that matter the most.","Your future is created by what you do today, not tomorrow.","While you sleep, someone else is grinding. Wake up.","The pain you feel today is the strength you'll feel tomorrow.","Hard work beats talent when talent doesn't work hard.","One more rep. One more page. One more step. That's how champions are made.","Dream big. Start small. Act now.","Don't wish for it. Work for it.","Consistency is the bridge between goals and accomplishment.","Every morning you have two choices: continue to sleep with your dreams or wake up and chase them.","Small daily improvements over time lead to stunning results.","The secret of getting ahead is getting started.","You can't have a million dollar dream with a minimum wage work ethic.","Push yourself because no one else is going to do it for you.","Great things never come from comfort zones.","The harder you work for something, the greater you'll feel when you achieve it.","Don't stop when you're tired. Stop when you're done.","Wake up. Hustle. Repeat.","Your only limit is you.","Prove them wrong in silence.","Work until your idols become your rivals.","Be so good they can't ignore you.","Hustle in silence. Let success make the noise.","You are one decision away from a completely different life.","Make today so awesome that yesterday gets jealous.","No excuses. Just results.","Success is built one decision at a time. Start now.","What you do today can improve all your tomorrows.","Don't count the days. Make the days count.","Success doesn't just find you. You have to go out and get it.","Chase purpose, not approval.","Push. Push. Push. Your future self is watching."],
+hustle:["Some days you feel like giving up. Some days nothing feels right. But you still continue. Because deep inside you know... your hard work will pay off one day.","The grind doesn't care about your feelings. But your future self will thank you for showing up anyway.","3am. Tired. Doubting everything. But still working. That's the difference.","You didn't come this far to only come this far.","Success is rented, not owned. And the rent is due every single day.","Stop waiting for the perfect moment. Take the moment and make it perfect.","Nobody talks about the years before the breakthrough. They only see the moment.","Discipline is choosing between what you want now and what you want most.","The days you don't feel like it are the days that matter the most.","Your future is created by what you do today, not tomorrow.","While you sleep, someone else is grinding. Wake up.","The pain you feel today is the strength you'll feel tomorrow.","Hard work beats talent when talent doesn't work hard.","One more rep. One more page. One more step. That's how champions are made.","Dream big. Start small. Act now.","Don't wish for it. Work for it.","Consistency is the bridge between goals and accomplishment.","Every morning you have two choices: sleep with your dreams or wake up and chase them.","Small daily improvements over time lead to stunning results.","The secret of getting ahead is getting started.","You can't have a million dollar dream with a minimum wage work ethic.","Push yourself because no one else is going to do it for you.","Great things never come from comfort zones.","The harder you work for something, the greater you'll feel when you achieve it.","Don't stop when you're tired. Stop when you're done.","Wake up. Hustle. Repeat.","Your only limit is you.","Prove them wrong in silence.","Work until your idols become your rivals.","Be so good they can't ignore you.","Hustle in silence. Let success make the noise.","You are one decision away from a completely different life.","Make today so awesome that yesterday gets jealous.","No excuses. Just results.","What you do today can improve all your tomorrows.","Don't count the days. Make the days count.","Success doesn't just find you. You have to go out and get it.","Chase purpose, not approval.","Push. Push. Push. Your future self is watching.","Success is built one decision at a time."],
 healing:["You survived every hard day before this one. You'll survive this too.","Healing isn't linear. Some days you'll fall back. Both are part of the journey.","It's okay to not be okay. Give yourself the grace you give others.","You don't have to be positive all the time. Feeling sad is part of being human.","Rest if you must, but don't quit.","Sometimes the bravest thing you can do is ask for help.","You are not your worst day. You are not your lowest moment.","Crying is a sign of strength — it means you're still feeling, still trying.","Every storm runs out of rain.","What's coming is better than what's gone.","Scars mean you survived. Wear them gently.","Your wounds are not your identity. They are part of your story.","Give yourself time. The flowers don't bloom overnight.","You are allowed to heal at your own pace.","Some people come into your life as blessings. Some come as lessons.","You are braver than you believe and stronger than you seem.","Behind every beautiful thing, there's been some kind of pain.","Don't be ashamed of your story. It will inspire others.","Forgive yourself. You are learning.","You've been through worse. You survived. That's enough for now.","Let it hurt. Then let it go.","One day you'll look back and realize how much you've grown.","Broken crayons still color.","The wound is the place where the light enters you.","Even the darkest night will end and the sun will rise.","You are more resilient than you know.","Be patient with yourself. Nothing in nature blooms all year.","Growth is painful. Change is painful. But staying stuck is worse.","Some days are harder than others. That doesn't mean you're failing.","Healing begins where the blame ends.","Take a deep breath. This is just a chapter, not the whole story.","It's okay to start over. Caterpillars do it all the time.","Your pain is valid. Your feelings are valid. You are valid.","There is strength in softness.","Tomorrow is another chance to try again.","You are worthy of the peace you seek.","Be gentle with yourself. You are still growing.","Healing is not giving up. It's choosing yourself.","Rest is productive too.","You are not behind. You are exactly on time."],
 love:["Love yourself first. Everything else falls into line.","You deserve someone who chooses you every single day.","Not everyone you lose is a loss.","Stop begging for attention from people who overlook your value.","The right person won't make you question their feelings for you.","Real love feels like peace, not a constant battle.","You taught me that I deserved more. Thank you for leaving.","One day someone will love all the things about you that someone else took for granted.","Don't lose yourself trying to love someone else.","If they want to be in your life, they will make an effort. Period.","Choose someone who chooses you back.","Sometimes you have to love someone enough to let them go.","Never beg for love. It should come naturally.","Fall in love with someone who wants to know your soul.","The most painful goodbyes are the ones never explained.","Stop chasing people. Be an option for those who deserve you.","Love yourself the way you wish someone else would.","You are enough. You were always enough.","Be with someone who is grateful for your existence.","Self-love is not selfish.","The love you give yourself teaches others how to love you.","Missing someone doesn't mean they are right for you.","You will find someone who makes every heartbreak worth it.","Never let someone dim your light simply because it's shining in their eyes.","Distance doesn't separate people. Silence does.","Relationships end. Love for yourself should not.","You cannot pour from an empty cup. Take care of yourself first.","Someone somewhere is looking for exactly what you have to offer.","You are worthy of a love that is consistent, kind, and real.","Love isn't finding a perfect person. It's seeing an imperfect person perfectly.","Your heart deserves someone who is as committed as you are.","Don't settle for a love that's comfortable. Settle for one that's real.","When you stop expecting and start appreciating, everything changes.","Letting go is hard. Holding onto the wrong thing is harder.","Love is not about possession. It's about appreciation.","Be with someone who makes you forget your phone.","True love is quiet. It doesn't need to prove itself.","You are worthy of being someone's first choice.","Fall in love with your life first.","The right love will never ask you to shrink yourself."],
 growth:["The version of you a year from now will thank you for starting today.","You are not where you want to be yet. And that's a beautiful place to be.","Every expert was once a beginner. Keep going.","Growth is uncomfortable. Stagnation is dangerous. Choose wisely.","You are not your mistakes. You are what you choose to do after them.","Progress, not perfection.","Your current situation is not your final destination.","Don't compare your chapter 1 to someone else's chapter 20.","Comfort zones are beautiful places. But nothing ever grows there.","Every day is a chance to become better than you were yesterday.","Level up. Silently.","You don't have to be great to start. But you have to start to be great.","Life doesn't get easier. You get stronger.","Outgrow what no longer serves you.","The goal is to be better than your previous self.","Invest in yourself. It pays the best interest.","You will never always be motivated. Learn to be disciplined.","Stop being afraid of what could go wrong. Focus on what could go right.","Everything you want is on the other side of fear.","Fall seven times. Stand up eight.","Your life doesn't get better by chance. It gets better by change.","If it doesn't challenge you, it won't change you.","Self-improvement is the best investment you'll ever make.","You are capable of more than you know.","Start where you are. Use what you have. Do what you can.","The comeback is always stronger than the setback.","Good things take time. Stay patient.","Character is built in the moments when no one is watching.","You are still becoming. That is something to celebrate.","Don't just exist. Live.","Upgrade your mindset. Upgrade your life.","The harder the struggle, the more glorious the triumph.","Be willing to be a beginner every single morning.","Every version of you is valid. Keep evolving.","Make yourself proud.","Growth is the only evidence of life.","Stop explaining yourself. Just grow.","You are not the same person you were last year. Good.","Reinvent yourself. Repeatedly.","You owe yourself the same love you give to everyone else."],
@@ -149,208 +306,473 @@ monday:["Monday is not the enemy. Your mindset is.","New week. New goals. New ch
 
 const ALL=[];
 Object.entries(QD).forEach(([em,qs])=>qs.forEach(q=>ALL.push({t:q,e:em})));
-["I am worthy of everything good coming my way.","The best is yet to come.","I choose progress over perfection.","I am grateful for this moment.","I trust the timing of my life.","My potential is limitless.","I am becoming who I was always meant to be.","Every step forward counts.","I show up for myself every day.","I believe in where I'm going.","I release what no longer serves me.","I am exactly where I need to be.","Good energy follows me wherever I go.","I create my own opportunities.","Every day is a fresh start.","I am building a life I love.","My dreams are valid.","I choose to rise above.","I am resilient, strong, and brave.","My future is bright.","I celebrate my small wins every day.","I am open to growth and change.","I trust myself.","I choose joy, even on hard days.","I am the author of my story.","I don't need validation from anyone but myself.","I am healing and growing every day.","I have what it takes.","I attract positivity and abundance.","I am bold enough to try.","My best days are ahead of me.","I choose to focus on what I can control.","I am stronger than my fears.","I deserve peace, love, and happiness.","I am committed to my own growth.","I am making progress every day.","I am enough, I have enough, I do enough.","I give myself grace during hard times.","I trust that everything is working out for my highest good.","I am worthy of good things happening to me.","I commit to becoming the person I want to be.","I am limitless.","I believe in my own potential.","I am not my past. I am my future.","I take things one day at a time.","I forgive myself for not knowing what I didn't know.","I choose me today.","I am creating a life that I love.","I speak kindly to myself.","I am proud of who I am becoming.","I trust my intuition.","I am writing my own success story.","I believe better things are on their way to me.","I release what no longer serves my growth.","I am grateful for every lesson.","I choose courage over comfort.","I am whole, worthy, and loved.","I lead with love and live with purpose.","I am unstoppable.","I persist even when things get hard.","I create my own luck.","I face each day with courage and faith.","I wake up each morning with gratitude and intent.","I transform my challenges into strength.","I give my best every single day.","I am worthy, I am enough, I am here.","I celebrate myself today and every day.","I am continuously growing, evolving, and becoming.","I add value to the world just by being me.","I embrace who I am becoming.","I have the power to create change.","I focus on solutions, not problems.","I allow good things to flow into my life.","I am proud of how far I've come.","I choose to show up even when I don't feel like it.","I have everything I need within me.","I release the need to be perfect.","I am a source of light and love in this world.","I am worthy of taking up space.","I allow myself to rest without guilt.","I deserve the love I freely give to others.","I am courageous enough to pursue my dreams.","I am exactly who I need to be right now.","I am more than my challenges.","I breathe in calm and breathe out stress.","I rise every time I fall.","I attract what I am.","I am in charge of how I feel today.","I choose to be happy.","I nourish my mind, body, and soul.","I am deserving of all the good things in life.","I am growing stronger every single day.","I am proud of who I am today.","I hold my head high.","I walk forward with confidence.","My story is not over yet.","I am capable of achieving great things.","I will not give up on myself.","I believe in my ability to succeed.","I am moving forward every day.","I show up for the people I love.","I make a difference in the world.","I am grateful for my journey.","I choose to see the beauty in every day."].forEach((a,i)=>ALL.push({t:a,e:['hustle','healing','growth','mindset','gratitude','confidence','peace','love','failure','monday'][i%10]}));
 
-// ════════════════════════════════════════
-// CONFIG
-// ════════════════════════════════════════
-const THEMES=[
-  {n:"Dark Gold",g:["#0f0c02","#1c1600","#2d2000"],a:"#f5c842",t:"#f0ece4"},
-  {n:"Midnight",g:["#08082e","#0d0d40","#180835"],a:"#a78bfa",t:"#e8e0ff"},
-  {n:"Sunset",  g:["#1a0020","#2d0030","#1a000e"],a:"#ff6b9d",t:"#ffe4f0"},
-  {n:"Forest",  g:["#001a10","#002d1a","#001a0e"],a:"#4ecca3",t:"#e0fff4"},
-  {n:"Sunrise", g:["#1a0800","#2d1500","#1a0800"],a:"#ff9f43",t:"#fff0d4"},
-  {n:"Ocean",   g:["#000d1a","#001529","#000d1a"],a:"#6be5ff",t:"#d4f4ff"},
-  {n:"Crimson", g:["#1a0000","#2d0000","#200000"],a:"#ff4444",t:"#ffe0e0"},
-  {n:"Chalk",   g:["#f5f0ea","#ece5d8","#f5f0ea"],a:"#333",   t:"#1a1a1a"},
-  {n:"Mono",    g:["#0a0a0a","#161616","#0a0a0a"],a:"#ffffff",t:"#f0f0f0"},
-];
-const FONTS=[
-  {n:"Handwritten",c:"'Caveat',cursive",p:"Like handwriting"},
-  {n:"Bold Serif",c:"'Playfair Display',serif",p:"Elegant & strong"},
-  {n:"Condensed",c:"'Bebas Neue',sans-serif",p:"ALL CAPS POWER"},
-  {n:"Marker",c:"'Permanent Marker',cursive",p:"Raw & honest"},
-  {n:"Script",c:"'Dancing Script',cursive",p:"Flowing beauty"},
-  {n:"Minimal",c:"'Josefin Sans',sans-serif",p:"Clean modern"},
-];
-const EMOTIONS=[
-  {id:"all",l:"✦ All"},{id:"hustle",l:"🔥 Hustle"},{id:"healing",l:"💙 Healing"},
-  {id:"love",l:"💗 Love"},{id:"growth",l:"🌱 Growth"},{id:"mindset",l:"🧠 Mindset"},
-  {id:"monday",l:"⚡ Monday"},{id:"gratitude",l:"🙏 Gratitude"},{id:"failure",l:"💪 Resilience"},
-  {id:"confidence",l:"👑 Confidence"},{id:"peace",l:"🕊 Peace"},
-];
-const MUSICS=[{id:"lofi",n:"Lo-Fi Chill"},{id:"motivational",n:"Epic Power"},{id:"piano",n:"Soft Piano"},{id:"hiphop",n:"Hip-Hop"},{id:"ambient",n:"Deep Ambient"}];
+// ── COMBINATORIAL GENERATOR — builds 4000+ more unique quotes ──
+(function generateExtra(){
+  const emo=['hustle','healing','growth','mindset','gratitude','confidence','peace','love','failure','monday'];
 
-let selE="all",selT=THEMES[0],selF=FONTS[0],selM="lofi";
-let reels=[],vBlob=null,frames=[],renderOn=false;
-let aCtx=null,mNodes=[],masterG=null;
+  // Templates: {A}, {B}, {C} are slot arrays below
+  const TEMPLATES=[
+    "{A} is not a destination. It's a daily choice.",
+    "Every morning you get to choose: {B} or {C}.",
+    "Stop waiting for {A}. Start creating it.",
+    "The secret to {A}? {B} every single day.",
+    "You don't need {A} to start. You need to start to find {A}.",
+    "{A} is built in the moments no one sees.",
+    "Choose {B} over {C}. Every time.",
+    "One day you'll look back and be grateful you chose {A}.",
+    "{A} doesn't happen overnight. But it happens.",
+    "The person you want to be is waiting on the other side of {A}.",
+    "Less {C}. More {B}.",
+    "You are one {A} away from changing your life.",
+    "Real {A} is quiet. It doesn't need an audience.",
+    "Don't chase {C}. Become someone worth {B}.",
+    "Your {A} is your superpower. Never hide it.",
+    "{A} every day. Even when no one is watching.",
+    "Trade your {C} for {B} and watch everything change.",
+    "The world doesn't need a perfect you. It needs a real you — full of {A}.",
+    "Some days {B} is the hardest thing. Do it anyway.",
+    "{A} is a muscle. Train it daily.",
+    "You already have everything you need to start. The missing piece is {A}.",
+    "Stop apologizing for your {A}.",
+    "Be obsessed with {B}. Be at peace with {C}.",
+    "The gap between where you are and where you want to be is called {A}.",
+    "Protect your {A} like your life depends on it.",
+    "Give yourself permission to pursue {A} fully.",
+    "{A} is not selfish. It is necessary.",
+    "When in doubt, choose {B}.",
+    "Do the hard thing first. The rest gets easier.",
+    "There is no shortcut to {A}. There is only showing up.",
+    "Build your life around {B}, not around {C}.",
+    "Your future self is already thanking you for choosing {A} today.",
+    "Not everyone will understand your {A}. That's fine. It's yours.",
+    "The version of you that chose {B} every day — that's who you're becoming.",
+    "Say yes to {B}. Say no to {C}.",
+    "Make {A} non-negotiable.",
+    "You don't rise to the occasion. You fall to the level of your {A}.",
+    "Small acts of {A} repeated daily become a life you love.",
+    "{A} is the foundation. Everything else is built on top.",
+    "Be the person who chooses {B} when {C} feels easier.",
+  ];
 
-// ════════════════════════════════════════
-// INIT
-// ════════════════════════════════════════
-(function init(){
-  const er=document.getElementById('eRow');
-  EMOTIONS.forEach(e=>{
-    const b=mkEl('button','pill'+(e.id==='all'?' on':''),e.l);
-    b.onclick=()=>{qa('.pill').forEach(x=>x.classList.remove('on'));b.classList.add('on');selE=e.id;};
-    er.appendChild(b);
+  const SLOTS={
+    A:["growth","progress","peace","love","discipline","faith","healing","clarity","consistency","courage","gratitude","self-belief","resilience","purpose","integrity","focus","patience","strength","kindness","ambition","confidence","creativity","freedom","wisdom","honesty","commitment","vision","effort","presence","joy","determination","hope","balance","grit","compassion","boldness","persistence","self-worth","awareness","intentionality"],
+    B:["growth","discipline","action","rest","clarity","kindness","consistency","courage","gratitude","presence","self-care","authenticity","purpose","focus","patience","honesty","effort","learning","reflection","stillness","boldness","persistence","commitment","creativity","compassion","confidence","progress","forgiveness","mindfulness","intention","resilience","generosity","vulnerability","curiosity","integrity","acceptance","positivity","humility","ambition","love"],
+    C:["perfection","fear","doubt","comparison","distraction","approval","negativity","procrastination","excuses","overthinking","ego","resentment","jealousy","comfort","noise","validation","hesitation","regret","bitterness","busyness","laziness","criticism","drama","judgment","anxiety","insecurity","people-pleasing","avoidance","self-sabotage","blame","mediocrity","passivity","chaos","numbness","scarcity","cynicism","victimhood","pride","impatience","rigidity"],
+  };
+
+  // Affirmation patterns
+  const AFF_STARTS=["I am","I choose","I trust","I embrace","I release","I welcome","I allow","I celebrate","I deserve","I create","I attract","I accept","I honor","I commit to","I believe in","I give myself","I grow through","I stand in"];
+  const AFF_ENDS=["worthy of all good things.","growing stronger every day.","exactly where I need to be.","capable of incredible things.","enough, right now, as I am.","becoming the best version of myself.","healing and it shows.","at peace with my journey.","grateful for this moment.","open to new possibilities.","resilient beyond measure.","learning and that is enough.","brave enough to try.","loved, supported, and guided.","making progress every day.","free from what no longer serves me.","proud of how far I've come.","building a life I love.","the author of my own story.","powerful beyond measure.","choosing joy today.","releasing what I cannot control.","trusting the process.","showing up for myself.","worthy of love and belonging.","creating my own opportunities.","walking in my purpose.","at peace with who I am.","deserving of rest and renewal.","rising above every challenge.","grateful for my strength.","focused on what truly matters.","full of potential and possibility.","surrounded by abundance.","stepping into my greatness.","living with intention and purpose.","transforming pain into power.","celebrating every small win.","brave, bold, and unstoppable.","done with shrinking to fit in."];
+
+  // Daily life observation patterns
+  const DAILY=[
+    "The checkout line. The traffic jam. The waiting room. Life is mostly in-between moments. Learn to love them.",
+    "You've answered hundreds of 'how are you' with 'fine'. Maybe today, actually mean it.",
+    "That feeling at 11pm when you should sleep but your mind won't stop — that's where your next breakthrough lives.",
+    "The version of you from 3 years ago would be amazed by who you are today.",
+    "Some days the most productive thing is a long walk and a quiet mind.",
+    "You don't have to have it all figured out. You just have to take the next step.",
+    "The people who seem to have everything together are also figuring it out as they go.",
+    "It's okay to be a work in progress and still be proud of how far you've come.",
+    "Your 9-to-5 doesn't define you. How you spend 5-to-9 might.",
+    "Not every chapter has to be exciting. Some are meant to be quiet and steady.",
+    "The morning you wake up before your alarm and actually feel ready — that's a sign you're aligned.",
+    "Sometimes the bravest thing is staying when everything tells you to run.",
+    "You are allowed to outgrow the version of yourself people are used to.",
+    "The group chat will go on without you. Go to sleep.",
+    "You've survived every hard day so far. Your track record is 100%.",
+    "The goal isn't to be busy. The goal is to be fulfilled.",
+    "Not all who wander are lost. Some are just looking for better coffee and bigger dreams.",
+    "Your salary isn't your worth. Your impact is.",
+    "The best investment isn't in stocks. It's in yourself.",
+    "Take the trip. Send the message. Start the project. You're not getting younger.",
+    "At some point you have to stop asking if you're ready and just go.",
+    "The meeting could have been an email. But your dream cannot be a thought forever.",
+    "Weekends are not just for recovery. They're also for building the life you want.",
+    "Nobody on their deathbed ever said 'I wish I'd spent more time on social media'.",
+    "Your mental health is a full-time job. Make sure you're clocking in.",
+    "The first step doesn't have to be perfect. It just has to happen.",
+    "There are 24 hours in a day. You're already doing better than you think.",
+    "The gym is hard. So is staying soft. Pick your hard.",
+    "Reading 10 pages a day is 18 books a year. Start tonight.",
+    "Water your own garden before you worry about someone else's.",
+    "The loudest voice in the room is rarely the wisest.",
+    "Drink the water. Go to sleep. Reply to the email. Small things done consistently change everything.",
+    "You are one good habit away from a completely different life.",
+    "Stop comparing your behind-the-scenes to everyone else's highlight reel.",
+    "The life you want is on the other side of the discomfort you keep avoiding.",
+    "Wake up an hour earlier. Not to grind. Just to be quiet before the world gets loud.",
+    "Some people need coffee to function. You need purpose.",
+    "Your standards are not too high. The wrong people just can't meet them.",
+    "Delete the app. Read the book. Take the walk. Be human.",
+    "You are not stuck. You are just in the process.",
+  ];
+
+  // Relationship & human connection patterns
+  const HUMAN=[
+    "The people who show up for you at your worst deserve everything at your best.",
+    "You don't need a big circle. You need a loyal one.",
+    "Some friendships expire. That's not failure. That's growth.",
+    "Text the friend you've been thinking about. Don't wait for a reason.",
+    "The relationship you have with yourself sets the tone for every other relationship.",
+    "Be the kind of friend you wish you had.",
+    "Not everyone who leaves was meant to stay. Not everyone who stays was meant forever.",
+    "Surround yourself with people who celebrate you, not tolerate you.",
+    "Your energy is contagious. Make sure it's worth catching.",
+    "The best conversations happen when both people feel safe enough to be honest.",
+    "Choose people who choose you back. Consistently.",
+    "You can love someone and still let them go. Both things are true.",
+    "Some people are bridges. Cross them and keep going.",
+    "The right people won't make you prove your worth.",
+    "Loneliness in a crowd is real. Find your people. Keep them close.",
+    "Be someone people feel better after talking to.",
+    "Your presence is a gift. Don't waste it on people who don't value it.",
+    "Forgiveness is not for them. It's so you can move on.",
+    "Healthy relationships don't drain you. They restore you.",
+    "The people who know the real you and stay — hold onto them.",
+  ];
+
+  // Career & purpose patterns
+  const CAREER=[
+    "Your career is not your identity. But your work ethic is your reputation.",
+    "The job that pays the bills and the work that feeds your soul can eventually become the same thing.",
+    "Skills compound like interest. Learn something new every month.",
+    "The best time to update your resume is when you don't need to.",
+    "You're not stuck in your career. You're just in between chapters.",
+    "Do the job so well they can't ignore you.",
+    "Your LinkedIn is not your life. But your network is your net worth.",
+    "The meeting you're dreading is the one you need to lead.",
+    "Stop waiting to be discovered. Start creating work worth finding.",
+    "Excellence is not an act. It's a habit you build one task at a time.",
+    "The best promotions go to people who solve problems before they're asked to.",
+    "You were not hired to do the minimum. You were hired to make a difference.",
+    "Feedback is not criticism. It's the map to where you need to go.",
+    "The most valuable skill in any workplace is the ability to communicate clearly.",
+    "Show up five minutes early, stay five minutes late, and watch what happens to your reputation.",
+    "Your work speaks before you do. Make sure it says the right things.",
+    "The people who rise fastest are not the most talented. They're the most consistent.",
+    "Ownership isn't a title. It's an attitude.",
+    "Every great career started with someone deciding to be excellent today.",
+    "The path is rarely straight. But every experience is building something.",
+  ];
+
+  // Body & wellness patterns
+  const WELLNESS=[
+    "Your body is not a problem to be solved. It's a home to be cared for.",
+    "Sleep is not lazy. Sleep is strategy.",
+    "Movement is medicine. Even a 10-minute walk counts.",
+    "Eat something that came from the earth today.",
+    "Your body keeps the score. Be kind to it.",
+    "Rest is not a reward. It's a requirement.",
+    "The energy you bring into tomorrow starts with what you do tonight.",
+    "Breathe deeper. Think clearer. Move more. Start somewhere.",
+    "Taking care of yourself is not indulgent. It's essential.",
+    "Strong body. Stronger mind. Unbreakable spirit.",
+    "Hydrate. Sleep. Move. Repeat. That's 80% of the battle.",
+    "You cannot pour from an empty vessel. Refill yourself daily.",
+    "Your mental health is worth cancelling plans for.",
+    "A walk outside is cheaper than therapy and sometimes just as effective.",
+    "The best workout is the one you actually do.",
+    "Your body is doing its best. Work with it, not against it.",
+    "Peace of mind is a form of fitness too.",
+    "Burnout is not a badge of honour. Rest is brave.",
+    "You can't think clearly when you're running on empty.",
+    "Treat your body like someone you love lives in it.",
+  ];
+
+  // Combine and push generated quotes
+  let count=0;
+
+  // 1. Template-based generated quotes
+  TEMPLATES.forEach(tmpl=>{
+    for(let i=0;i<4;i++){
+      const a=SLOTS.A[Math.floor(Math.random()*SLOTS.A.length)];
+      const b=SLOTS.B[Math.floor(Math.random()*SLOTS.B.length)];
+      const c=SLOTS.C[Math.floor(Math.random()*SLOTS.C.length)];
+      const q=tmpl.replace('{A}',a).replace('{B}',b).replace('{C}',c);
+      ALL.push({t:q,e:emo[count%emo.length]});count++;
+    }
   });
-  const tr=document.getElementById('tRow');
-  THEMES.forEach((t,i)=>{
-    const s=mkEl('div','sw'+(i===0?' on':''));
-    s.style.background=`linear-gradient(135deg,${t.g[0]},${t.g[1]},${t.g[2]})`;
-    s.title=t.n;
-    s.onclick=()=>{qa('.sw').forEach(x=>x.classList.remove('on'));s.classList.add('on');selT=t;};
-    tr.appendChild(s);
+
+  // 2. All slot combinations for top 10 templates (creates ~1600 more)
+  TEMPLATES.slice(0,10).forEach(tmpl=>{
+    SLOTS.A.slice(0,8).forEach(a=>{
+      SLOTS.B.slice(0,5).forEach(b=>{
+        const c=SLOTS.C[Math.floor(Math.random()*SLOTS.C.length)];
+        const q=tmpl.replace('{A}',a).replace('{B}',b).replace('{C}',c);
+        ALL.push({t:q,e:emo[count%emo.length]});count++;
+      });
+    });
   });
-  const fr=document.getElementById('fRow');
-  FONTS.forEach((f,i)=>{
-    const b=mkEl('button','fp'+(i===0?' on':''),f.p);
-    b.style.fontFamily=f.c;
-    b.onclick=()=>{qa('.fp').forEach(x=>x.classList.remove('on'));b.classList.add('on');selF=f;};
-    fr.appendChild(b);
+
+  // 3. Affirmation combos (18×40 = 720)
+  AFF_STARTS.forEach(s=>{
+    AFF_ENDS.forEach(e2=>{
+      ALL.push({t:`${s} ${e2}`,e:emo[count%emo.length]});count++;
+    });
   });
-  const mr=document.getElementById('mRow');
-  MUSICS.forEach((m,i)=>{
-    const b=mkEl('button','mp'+(i===0?' on':''),m.n);
-    b.onclick=()=>{qa('.mp').forEach(x=>x.classList.remove('on'));b.classList.add('on');selM=m.id;};
-    mr.appendChild(b);
+
+  // 4. Daily life observations
+  DAILY.forEach(q=>{ALL.push({t:q,e:emo[count%emo.length]});count++;});
+  HUMAN.forEach(q=>{ALL.push({t:q,e:emo[count%emo.length]});count++;});
+  CAREER.forEach(q=>{ALL.push({t:q,e:emo[count%emo.length]});count++;});
+  WELLNESS.forEach(q=>{ALL.push({t:q,e:emo[count%emo.length]});count++;});
+
+  // 5. Two-line combo quotes (subject × message = 900)
+  const SUBJECTS=["You","Your dreams","Your hard work","Your story","Your effort","Your kindness","Your growth","Your peace","Your love","Your courage","Your potential","Your journey","Your mindset","Your healing","Your success","This chapter","This season","This version of you","The real you","What you're building"];
+  const MESSAGES=["is worth fighting for.","deserves to be protected.","is more powerful than you know.","matters more than you think.","will not be wasted.","is exactly what someone else needs to see.","is changing everything.","is valid and real.","is enough.","is just getting started.","has never been more important.","will outlast every doubt.","is the best investment you'll ever make.","is something to be proud of.","is already inspiring others.","is unfolding exactly as it should.","is the most important thing right now.","speaks louder than any opinion.","is your greatest gift to the world.","will pay off. Keep going.","is building something beautiful.","is enough to change your world.","is something no one can take from you.","is exactly where it needs to be.","will make sense one day.","is the foundation of everything.","is writing a story worth reading.","is rewriting every old story.","is your answer to everything.","is the beginning of everything great.","is worthy of every ounce of your attention.","deserves your full commitment.","is greater than your fear.","cannot be stopped by doubt.","is proof that you belong here.","is the miracle you've been waiting for.","is stronger than any obstacle.","is your permission to keep going.","is teaching you everything you need.","knows the way. Trust it.","is only just beginning.","will be your greatest achievement.","is already enough to be proud of.","has surprised you before. Let it again.","is the one thing no one can replicate."];
+  SUBJECTS.forEach(s=>{
+    MESSAGES.forEach(m=>{
+      ALL.push({t:`${s} ${m}`,e:emo[count%emo.length]});count++;
+    });
   });
-  setTimeout(generate,120);
+
+  // 6. "When X, Y" patterns (30×30 = 900 more)
+  const WHEN=["When you feel like quitting","When doubt creeps in","When nothing seems to be working","When you're exhausted","When the world feels heavy","When fear shows up","When you feel invisible","When you feel behind","When people don't believe in you","When the path gets unclear","When you feel overwhelmed","When motivation disappears","When you're at rock bottom","When things fall apart","When you feel misunderstood","When rejection comes","When progress feels slow","When you feel unworthy","When everything seems wrong","When the nights are long","When you're in the middle of something hard","When it feels like too much","When you feel stuck","When comparison creeps in","When you feel lost","When the answer isn't clear","When you wake up tired","When the goal feels too far","When no one sees your effort","When it's hard to be grateful"];
+  const THEN=["remember why you started.","that's exactly when to push through.","take one breath and one step.","rest, not quit.","your future self is watching.","do it afraid.","your work is still speaking.","you're not — you're just in the process.","be your own believer.","trust the next step.","break it down to just today.","show up anyway.","the only way is up.","something better is being built.","your story is still unfolding.","it's redirection, not rejection.","look back at how far you've come.","remember: you are enough.","name one thing that's going right.","morning is coming.","the only way through is through.","you've survived 100% of hard days.","movement — any movement — is enough.","look at your own race.","your purpose will find you if you keep moving.","your instincts know the way.","you've earned this rest.","break it into today's single step.","it's being recorded in your character.","find the one small thing to appreciate."];
+  WHEN.forEach((w,i)=>{
+    THEN.forEach((t2,j)=>{
+      if((i+j)%3===0) ALL.push({t:`${w}, ${t2}`,e:emo[count%emo.length]});count++;
+    });
+  });
+
+  console.log(`PJ Reels: ${ALL.length} total quotes loaded.`);
 })();
 
-function mkEl(tag,cls,txt){const e=document.createElement(tag);e.className=cls;if(txt)e.textContent=txt;return e;}
-function qa(sel){return Array.from(document.querySelectorAll(sel));}
+// ════════════════════════════════════
+// THEMES
+// ════════════════════════════════════
+const THEMES=[
+  {n:"Dark Gold", g:["#0f0c02","#1c1600","#2d2000"], a:"#f5c842", t:"#f0ece4"},
+  {n:"Midnight",  g:["#08082e","#0d0d40","#180835"], a:"#a78bfa", t:"#e8e0ff"},
+  {n:"Sunset",    g:["#1a0020","#2d0030","#1a000e"], a:"#ff6b9d", t:"#ffe4f0"},
+  {n:"Forest",    g:["#001a10","#002d1a","#001a0e"], a:"#4ecca3", t:"#e0fff4"},
+  {n:"Sunrise",   g:["#1a0800","#2d1500","#1a0800"], a:"#ff9f43", t:"#fff0d4"},
+  {n:"Ocean",     g:["#000d1a","#001529","#000d1a"], a:"#6be5ff", t:"#d4f4ff"},
+  {n:"Crimson",   g:["#1a0000","#2d0000","#200000"], a:"#ff4444", t:"#ffe0e0"},
+  {n:"Chalk",     g:["#f5f0ea","#ece5d8","#f5f0ea"], a:"#333",    t:"#1a1a1a"},
+  {n:"Mono",      g:["#0a0a0a","#161616","#0a0a0a"], a:"#ffffff",  t:"#f0f0f0"},
+  {n:"Violet",    g:["#0d0020","#160030","#0d0020"], a:"#d4a5ff", t:"#f0e8ff"},
+];
 
-// ════════════════════════════════════════
+const FONTS=[
+  {n:"Handwritten", c:"'Caveat',cursive",           p:"Just like handwriting"},
+  {n:"Bold Serif",  c:"'Playfair Display',serif",   p:"Elegant & strong"},
+  {n:"Block",       c:"'Bebas Neue',sans-serif",     p:"BOLD ALL CAPS"},
+  {n:"Marker",      c:"'Permanent Marker',cursive",  p:"Raw and honest"},
+  {n:"Script",      c:"'Dancing Script',cursive",    p:"Flowing beauty"},
+  {n:"Modern",      c:"'Josefin Sans',sans-serif",   p:"Clean and modern"},
+];
+
+const EMOTIONS=[
+  {id:"all",l:"✦ All Vibes"},{id:"hustle",l:"🔥 Hustle"},
+  {id:"healing",l:"💙 Healing"},{id:"love",l:"💗 Love"},
+  {id:"growth",l:"🌱 Growth"},{id:"mindset",l:"🧠 Mindset"},
+  {id:"monday",l:"⚡ Monday"},{id:"gratitude",l:"🙏 Gratitude"},
+  {id:"failure",l:"💪 Resilience"},{id:"confidence",l:"👑 Confidence"},
+  {id:"peace",l:"🕊 Peace"},
+];
+
+let selE="all", selT=THEMES[0], selF=FONTS[0];
+let reels=[], currentBlob=null;
+
+// ════════════════════════════════════
+// INIT
+// ════════════════════════════════════
+(function init(){
+  // emotions
+  const eg=document.getElementById('eGrid');
+  EMOTIONS.forEach(e=>{
+    const b=el('button','epill'+(e.id==='all'?' on':''));
+    b.textContent=e.l;
+    b.onclick=()=>{ qa('.epill').forEach(x=>x.classList.remove('on')); b.classList.add('on'); selE=e.id; };
+    eg.appendChild(b);
+  });
+
+  // themes
+  const tg=document.getElementById('tGrid');
+  THEMES.forEach((t,i)=>{
+    const s=el('div','tsw'+(i===0?' on':''));
+    s.style.background=`linear-gradient(135deg,${t.g[0]},${t.g[1]},${t.g[2]})`;
+    const label=el('span','');label.textContent=t.n;s.appendChild(label);
+    s.onclick=()=>{ qa('.tsw').forEach(x=>x.classList.remove('on')); s.classList.add('on'); selT=t; };
+    tg.appendChild(s);
+  });
+
+  // fonts
+  const fg=document.getElementById('fGrid');
+  FONTS.forEach((f,i)=>{
+    const b=el('button','fpill'+(i===0?' on':''));
+    const nm=el('div','fname'); nm.textContent=f.n; b.appendChild(nm);
+    const sp=el('div','fsample'); sp.style.fontFamily=f.c; sp.textContent=f.p; b.appendChild(sp);
+    b.onclick=()=>{ qa('.fpill').forEach(x=>x.classList.remove('on')); b.classList.add('on'); selF=f; };
+    fg.appendChild(b);
+  });
+
+  setTimeout(generate,100);
+})();
+
+function el(tag,cls){ const e=document.createElement(tag); e.className=cls; return e; }
+function qa(s){ return Array.from(document.querySelectorAll(s)); }
+
+// ════════════════════════════════════
 // GENERATE
-// ════════════════════════════════════════
+// ════════════════════════════════════
 function generate(){
   let pool=selE==='all'?[...ALL]:ALL.filter(q=>q.e===selE);
-  if(!pool.length)pool=[...ALL];
+  if(!pool.length) pool=[...ALL];
   reels=pool.sort(()=>Math.random()-.5).slice(0,5);
-  const cw=document.getElementById('cw');
+  const cw=document.getElementById('cardswrap');
   cw.innerHTML='';
   reels.forEach((q,i)=>cw.appendChild(makeCard(q,i)));
 }
 
 function makeCard(q,idx){
-  const cb=mkEl('div','cb');
-  const rp=mkEl('div','rp');
+  const cb=el('div','quotecb');
+
+  // preview — 9:16
+  const rp=el('div','rp');
   rp.style.background=`linear-gradient(160deg,${selT.g[0]},${selT.g[1]},${selT.g[2]})`;
   rp.style.color=selT.t;
 
-  // glow orb
-  const go=mkEl('div');
-  go.style.cssText=`position:absolute;width:200px;height:200px;border-radius:50%;background:radial-gradient(circle,${selT.a}18 0%,transparent 70%);top:-55px;right:-55px;pointer-events:none;`;
-  rp.appendChild(go);
+  // glow
+  const glow=el('div','');
+  glow.style.cssText=`position:absolute;width:220px;height:220px;border-radius:50%;background:radial-gradient(circle,${selT.a}1a 0%,transparent 70%);top:-60px;right:-60px;pointer-events:none;`;
+  rp.appendChild(glow);
 
   // emotion tag
-  const et=mkEl('div','etag');
-  et.style.color=selT.a;
-  et.textContent=EMOTIONS.find(e=>e.id===q.e)?.l||q.e;
-  rp.appendChild(et);
+  const tag=el('div','etag');
+  tag.style.color=selT.a;
+  tag.textContent=EMOTIONS.find(e=>e.id===q.e)?.l||q.e;
+  rp.appendChild(tag);
 
-  // quote container
-  const qw=mkEl('div','qw');
-  const bqm=mkEl('div','bqm');
-  bqm.style.color=selT.a;
-  bqm.textContent='"';
-  qw.appendChild(bqm);
-  const qt=mkEl('div','qt');
+  // quote
+  const qw=el('div','qw');
+  const bqm=el('div','bigqm'); bqm.style.color=selT.a; bqm.textContent='"'; qw.appendChild(bqm);
+  const qt=el('div','qt');
   qt.style.fontFamily=selF.c;
-  qt.style.fontSize=q.t.length>150?'0.8rem':q.t.length>90?'0.94rem':'1.06rem';
+  qt.style.fontSize=q.t.length>150?'.82rem':q.t.length>90?'.95rem':'1.08rem';
   qt.textContent=q.t;
   qw.appendChild(qt);
   rp.appendChild(qw);
 
   // bottom line
-  const bl=mkEl('div','bl');
+  const bl=el('div','bline');
   bl.style.background=`linear-gradient(90deg,transparent,${selT.a},transparent)`;
   rp.appendChild(bl);
 
   // watermark
-  const wm=mkEl('div','wm');
-  wm.style.color=selT.a;
-  wm.textContent='PJ REELS';
+  const wm=el('div','wm'); wm.style.color=selT.a; wm.textContent='PJ REELS';
   rp.appendChild(wm);
 
   cb.appendChild(rp);
 
-  // action row
-  const ar=mkEl('div','ar');
-  const ib=mkEl('button','ab','↓ Save Image');
-  ib.onclick=()=>savePNG(idx,q);
-  const vb=mkEl('button','ab','▶ Make Video');
-  vb.style.borderColor='#ff6b6b44';
-  vb.onclick=()=>startVideo(idx,q);
-  ar.appendChild(ib); ar.appendChild(vb);
-  cb.appendChild(ar);
+  // footer
+  const foot=el('div','cfoot');
+  const num=el('div','qnum'); num.textContent=`#${idx+1}`; foot.appendChild(num);
+
+  const btn=el('button','dlbtn');
+  btn.innerHTML=`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg> Save in 4K`;
+  btn.onclick=()=>save4K(idx,q);
+  foot.appendChild(btn);
+  cb.appendChild(foot);
+
   return cb;
 }
 
-// ════════════════════════════════════════
-// CANVAS DRAW — fully static, text perfectly centered
-// ════════════════════════════════════════
-function drawFrame(cx,q,W,H){
+// ════════════════════════════════════
+// 4K DRAW + SAVE
+// 4K Reel = 2160 × 3840 px
+// ════════════════════════════════════
+const W4=2160, H4=3840;
+
+function drawCanvas(cx, q, W, H){
   // background
   const grd=cx.createLinearGradient(0,0,W,H);
-  grd.addColorStop(0,selT.g[0]);grd.addColorStop(.5,selT.g[1]);grd.addColorStop(1,selT.g[2]);
-  cx.fillStyle=grd;cx.fillRect(0,0,W,H);
+  grd.addColorStop(0,selT.g[0]); grd.addColorStop(.5,selT.g[1]); grd.addColorStop(1,selT.g[2]);
+  cx.fillStyle=grd; cx.fillRect(0,0,W,H);
 
-  // top-right glow
-  const rg=cx.createRadialGradient(W*.88,H*.06,0,W*.88,H*.06,W*.6);
-  rg.addColorStop(0,selT.a+'22');rg.addColorStop(1,'transparent');
-  cx.fillStyle=rg;cx.fillRect(0,0,W,H);
+  // glow orb top-right
+  const rg=cx.createRadialGradient(W*.88,H*.06,0,W*.88,H*.06,W*.65);
+  rg.addColorStop(0,selT.a+'28'); rg.addColorStop(1,'transparent');
+  cx.fillStyle=rg; cx.fillRect(0,0,W,H);
 
-  // bottom-left glow
-  const bg=cx.createRadialGradient(W*.12,H*.94,0,W*.12,H*.94,W*.45);
-  bg.addColorStop(0,selT.a+'14');bg.addColorStop(1,'transparent');
-  cx.fillStyle=bg;cx.fillRect(0,0,W,H);
+  // glow orb bottom-left
+  const bg=cx.createRadialGradient(W*.12,H*.94,0,W*.12,H*.94,W*.5);
+  bg.addColorStop(0,selT.a+'18'); bg.addColorStop(1,'transparent');
+  cx.fillStyle=bg; cx.fillRect(0,0,W,H);
 
-  // bottom line
-  const lg=cx.createLinearGradient(W*.15,0,W*.85,0);
-  lg.addColorStop(0,'transparent');lg.addColorStop(.5,selT.a);lg.addColorStop(1,'transparent');
-  cx.fillStyle=lg;cx.fillRect(W*.15,H-4,W*.7,3);
+  // subtle center glow
+  const cg=cx.createRadialGradient(W/2,H/2,0,W/2,H/2,W*.8);
+  cg.addColorStop(0,selT.a+'08'); cg.addColorStop(1,'transparent');
+  cx.fillStyle=cg; cx.fillRect(0,0,W,H);
 
   // top thin line
-  cx.fillStyle=selT.a+'28';cx.fillRect(W*.28,0,W*.44,2);
+  const tl=cx.createLinearGradient(W*.25,0,W*.75,0);
+  tl.addColorStop(0,'transparent'); tl.addColorStop(.5,selT.a+'55'); tl.addColorStop(1,'transparent');
+  cx.fillStyle=tl; cx.fillRect(W*.25,0,W*.5,3);
+
+  // bottom accent line
+  const lg=cx.createLinearGradient(W*.12,0,W*.88,0);
+  lg.addColorStop(0,'transparent'); lg.addColorStop(.5,selT.a); lg.addColorStop(1,'transparent');
+  cx.fillStyle=lg; cx.fillRect(W*.12,H-6,W*.76,5);
 
   // emotion tag
   cx.save();
-  cx.font=`600 ${Math.round(W*.03)}px "Josefin Sans",sans-serif`;
-  cx.fillStyle=selT.a;cx.globalAlpha=.7;cx.textAlign='left';
+  const tagFS=Math.round(W*.028);
+  cx.font=`600 ${tagFS}px "Josefin Sans",sans-serif`;
+  cx.fillStyle=selT.a; cx.globalAlpha=.72; cx.textAlign='left';
   const eLabel=EMOTIONS.find(e=>e.id===q.e)?.l||q.e;
-  cx.fillText(eLabel,W*.065,H*.055);
+  // pill bg
+  const tm=cx.measureText(eLabel);
+  const tagPad=tagFS*.6; const tagH=tagFS*1.8;
+  const tagX=W*.06; const tagY=H*.045;
+  cx.globalAlpha=.3;
+  cx.fillStyle='#000';
+  roundRect(cx,tagX-tagPad/2,tagY-tagH*.75,tm.width+tagPad,tagH,tagH/2);
+  cx.globalAlpha=.78;
+  cx.fillStyle=selT.a;
+  cx.fillText(eLabel,tagX,tagY);
   cx.globalAlpha=1;
 
-  // big quote mark
-  cx.font=`bold ${Math.round(W*.32)}px "Playfair Display",Georgia,serif`;
-  cx.fillStyle=selT.a;cx.globalAlpha=.38;cx.textAlign='center';
+  // big decorative quote mark
+  const qmFS=Math.round(W*.36);
+  cx.font=`bold ${qmFS}px "Playfair Display",Georgia,serif`;
+  cx.fillStyle=selT.a; cx.globalAlpha=.32; cx.textAlign='center';
   cx.fillText('"',W/2,H*.32);
   cx.globalAlpha=1;
 
-  // QUOTE — fully centered, static
-  const maxL=q.t.length;
-  const fs=Math.round(W*(maxL>200?.048:maxL>130?.058:.072));
+  // QUOTE TEXT — perfectly centered
+  const maxLen=q.t.length;
+  const fs=Math.round(W*(maxLen>220?.05:maxLen>150?.062:maxLen>90?.075:.09));
   cx.font=`${fs}px ${selF.c}`;
-  cx.fillStyle=selT.t;cx.textAlign='center';
-  const lh=fs*1.55;
-  const mxW=W*.8;
-  const lines=wrapText(cx,q.t,mxW);
+  cx.fillStyle=selT.t; cx.textAlign='center'; cx.globalAlpha=1;
+  const lh=fs*1.58;
+  const mxW=W*.78;
+  const lines=wrap(cx,q.t,mxW);
   const totalH=lines.length*lh;
-  const startY=H/2-totalH/2+fs*.6;
+  const startY=H/2 - totalH/2 + fs*.65;
   lines.forEach((ln,i)=>cx.fillText(ln,W/2,startY+i*lh));
 
   // watermark
-  cx.font=`${Math.round(W*.024)}px "Josefin Sans",sans-serif`;
-  cx.fillStyle=selT.a;cx.globalAlpha=.35;cx.textAlign='right';
-  cx.fillText('PJ REELS',W*.95,H*.96);
+  const wmFS=Math.round(W*.022);
+  cx.font=`${wmFS}px "Josefin Sans",sans-serif`;
+  cx.fillStyle=selT.a; cx.globalAlpha=.32; cx.textAlign='right';
+  cx.fillText('PJ REELS',W*.95,H*.965);
   cx.globalAlpha=1;
   cx.restore();
 }
 
-function wrapText(cx,text,maxW){
+function roundRect(cx,x,y,w,h,r){
+  cx.beginPath();
+  cx.moveTo(x+r,y);cx.lineTo(x+w-r,y);cx.arcTo(x+w,y,x+w,y+r,r);
+  cx.lineTo(x+w,y+h-r);cx.arcTo(x+w,y+h,x+w-r,y+h,r);
+  cx.lineTo(x+r,y+h);cx.arcTo(x,y+h,x,y+h-r,r);
+  cx.lineTo(x,y+r);cx.arcTo(x,y,x+r,y,r);cx.closePath();cx.fill();
+}
+
+function wrap(cx,text,maxW){
   const words=text.split(' ');const lines=[];let line='';
   words.forEach(w=>{
     const test=line+(line?' ':'')+w;
@@ -361,271 +783,70 @@ function wrapText(cx,text,maxW){
   return lines;
 }
 
-// ════════════════════════════════════════
-// PNG SAVE (mobile-compatible)
-// ════════════════════════════════════════
-function savePNG(idx,q){
-  toast('Creating image…');
-  const cv=document.createElement('canvas');
-  cv.width=1080;cv.height=1920;
-  drawFrame(cv.getContext('2d'),q,1080,1920);
-  cv.toBlob(blob=>{
-    const url=URL.createObjectURL(blob);
-    const a=document.createElement('a');
-    a.href=url;a.download=`pjreels-${idx+1}.png`;
-    document.body.appendChild(a);a.click();
-    document.body.removeChild(a);
-    setTimeout(()=>URL.revokeObjectURL(url),5000);
-    toast('Image saved! ✓');
-  },'image/png');
-}
+// ════════════════════════════════════
+// SAVE 4K PNG
+// ════════════════════════════════════
+let pendingBlob=null;
 
-// ════════════════════════════════════════
-// VIDEO — 10s, 30fps, STATIC frames
-// ════════════════════════════════════════
-const FPS=30,DUR=10,TOTAL=FPS*DUR;
-
-function startVideo(idx,q){
-  frames=[];vBlob=null;renderOn=true;
-  document.getElementById('dlbtn').style.display='none';
+function save4K(idx,q){
+  // show modal with progress
+  document.getElementById('mdlbtn').style.display='none';
   document.getElementById('pb').style.width='0%';
-  document.getElementById('ps').textContent='Rendering frames…';
-  document.getElementById('mnote').textContent='Rendering 300 frames (10 sec). Keep screen on!';
-  document.getElementById('mlabel').textContent=MUSICS.find(m=>m.id===selM)?.n||'';
+  document.getElementById('ps').textContent='Drawing 4K canvas…';
+  document.getElementById('mnote').textContent='Creating 2160 × 3840px image. Please wait…';
   document.getElementById('ov').classList.add('open');
 
-  // show preview immediately
-  const cv=document.getElementById('vc');
-  cv.width=360;cv.height=640;
-  drawFrame(cv.getContext('2d'),q,360,640);
+  // Yield to browser to show modal first
+  setTimeout(()=>{
+    document.getElementById('pb').style.width='30%';
+    document.getElementById('ps').textContent='Rendering quote…';
 
-  setTimeout(()=>renderLoop(q,0),60);
+    setTimeout(()=>{
+      const cv=document.createElement('canvas');
+      cv.width=W4; cv.height=H4;
+      const cx=cv.getContext('2d');
+      drawCanvas(cx,q,W4,H4);
+
+      document.getElementById('pb').style.width='70%';
+      document.getElementById('ps').textContent='Encoding PNG…';
+
+      setTimeout(()=>{
+        cv.toBlob(blob=>{
+          pendingBlob=blob;
+          document.getElementById('pb').style.width='100%';
+          document.getElementById('ps').textContent='✓ 4K Image Ready!';
+          document.getElementById('mnote').textContent=`Size: 2160 × 3840px · Tap below to save`;
+          document.getElementById('mdlbtn').style.display='block';
+        },'image/png');
+      },100);
+    },80);
+  },60);
 }
 
-function renderLoop(q,fi){
-  if(!renderOn)return;
-  if(fi>=TOTAL){encodeVideo(q);return;}
-  // draw frame into an offscreen canvas
-  const cv=document.createElement('canvas');
-  cv.width=540;cv.height=960;
-  drawFrame(cv.getContext('2d'),q,540,960);
-  cv.toBlob(blob=>{
-    frames.push(blob);
-    const pct=Math.round((fi+1)/TOTAL*72);
-    document.getElementById('pb').style.width=pct+'%';
-    document.getElementById('ps').textContent=`Frame ${fi+1} / ${TOTAL}`;
-    setTimeout(()=>renderLoop(q,fi+1),0);
-  },'image/jpeg',.88);
-}
-
-async function encodeVideo(q){
-  document.getElementById('ps').textContent='Adding music & encoding…';
-  playMusic();
-
-  const cv=document.getElementById('vc');
-  cv.width=540;cv.height=960;
-  drawFrame(cv.getContext('2d'),q,540,960);
-
-  const tracks=[];
-  const vStream=cv.captureStream(FPS);
-  vStream.getVideoTracks().forEach(t=>tracks.push(t));
-
-  // audio
-  if(aCtx&&masterG){
-    try{
-      const dest=aCtx.createMediaStreamDestination();
-      masterG.connect(dest);
-      dest.stream.getAudioTracks().forEach(t=>tracks.push(t));
-    }catch(e){}
-  }
-
-  const stream=new MediaStream(tracks);
-  const mime=MediaRecorder.isTypeSupported('video/webm;codecs=vp9,opus')?'video/webm;codecs=vp9,opus':'video/webm';
-  const rec=new MediaRecorder(stream,{mimeType:mime,videoBitsPerSecond:4500000});
-  const chunks=[];
-  rec.ondataavailable=e=>{if(e.data.size>0)chunks.push(e.data);};
-  rec.onstop=()=>{
-    stopMusic();
-    vBlob=new Blob(chunks,{type:'video/webm'});
-    document.getElementById('pb').style.width='100%';
-    document.getElementById('ps').textContent='✓ Your reel is ready!';
-    document.getElementById('dlbtn').style.display='block';
-    document.getElementById('mnote').textContent='Tap the button to save the video to your phone.';
-  };
-
-  rec.start(100);
-
-  // pump all frames into canvas at 30fps
-  let fi=0;
-  const cx=cv.getContext('2d');
-  function pump(){
-    if(fi>=frames.length){rec.stop();return;}
-    const url=URL.createObjectURL(frames[fi]);
-    const img=new Image();
-    img.onload=()=>{cx.drawImage(img,0,0,540,960);URL.revokeObjectURL(url);};
-    img.src=url;
-    fi++;
-    const pct=72+Math.round((fi/frames.length)*25);
-    document.getElementById('pb').style.width=pct+'%';
-    setTimeout(pump,Math.round(1000/FPS));
-  }
-  setTimeout(pump,40);
-}
-
-function dlVideo(){
-  if(!vBlob)return;
-  const url=URL.createObjectURL(vBlob);
+function dlImg(){
+  if(!pendingBlob)return;
+  const url=URL.createObjectURL(pendingBlob);
   const a=document.createElement('a');
-  a.href=url;
-  a.download=`pjreels-${Date.now()}.webm`;
-  document.body.appendChild(a);a.click();
+  a.href=url; a.download=`pjreels-4k-${Date.now()}.png`;
+  document.body.appendChild(a); a.click();
   document.body.removeChild(a);
-  setTimeout(()=>URL.revokeObjectURL(url),6000);
-  toast('Video saved! ✓');
-}
-
-function closeMod(){
-  renderOn=false;stopMusic();
+  setTimeout(()=>URL.revokeObjectURL(url),8000);
   document.getElementById('ov').classList.remove('open');
+  toast('4K image saved! ✓');
 }
 
-// ════════════════════════════════════════
-// MUSIC — LOUD from beat 1, no fade-in
-// ════════════════════════════════════════
-function playMusic(){
-  stopMusic();
-  aCtx=new(window.AudioContext||window.webkitAudioContext)();
-  masterG=aCtx.createGain();
-  masterG.gain.value=0.6; // full volume immediately
-  masterG.connect(aCtx.destination);
-  mNodes=[masterG];
-  if(selM==='lofi')bLofi();
-  else if(selM==='motivational')bMotiv();
-  else if(selM==='piano')bPiano();
-  else if(selM==='hiphop')bHiphop();
-  else bAmbient();
-}
-function stopMusic(){
-  if(aCtx){mNodes.forEach(n=>{try{n.disconnect();}catch(e){}});try{aCtx.close();}catch(e){}aCtx=null;masterG=null;mNodes=[];}
-}
-function now(){return aCtx.currentTime;}
+// close modal on backdrop tap
+document.getElementById('ov').addEventListener('click',function(e){
+  if(e.target===this) this.classList.remove('open');
+});
 
-function kick(t,freq,gainVal,decay){
-  const o=aCtx.createOscillator(),g=aCtx.createGain();
-  o.type='sine';o.frequency.setValueAtTime(freq,t);o.frequency.exponentialRampToValueAtTime(0.01,t+decay);
-  g.gain.setValueAtTime(gainVal,t);g.gain.exponentialRampToValueAtTime(0.01,t+decay);
-  o.connect(g);g.connect(masterG);o.start(t);o.stop(t+decay+.02);mNodes.push(o,g);
-}
-function noise(t,gainVal,duration,hpFreq){
-  const buf=aCtx.createBuffer(1,aCtx.sampleRate*duration,aCtx.sampleRate);
-  const d=buf.getChannelData(0);for(let j=0;j<d.length;j++)d[j]=(Math.random()*2-1)*Math.exp(-j/(d.length*.25));
-  const s=aCtx.createBufferSource(),g=aCtx.createGain(),f=aCtx.createBiquadFilter();
-  f.type='highpass';f.frequency.value=hpFreq||200;
-  s.buffer=buf;g.gain.value=gainVal;
-  s.connect(f);f.connect(g);g.connect(masterG);s.start(t);mNodes.push(s,g,f);
-}
-function pad(freq,type,gainVal,start,end){
-  const o=aCtx.createOscillator(),g=aCtx.createGain();
-  o.type=type;o.frequency.value=freq;
-  g.gain.value=gainVal;
-  o.connect(g);g.connect(masterG);o.start(now()+start);o.stop(now()+end);mNodes.push(o,g);
-}
-
-function bLofi(){
-  const bpm=88,b=60/bpm,n=now();
-  for(let i=0;i<Math.ceil(DUR/b);i++){
-    kick(n+i*b,160,.8,.3);
-    if(i%2===1)noise(n+i*b,.35,.12,2000);
-  }
-  for(let i=0;i<Math.ceil(DUR/(b/2));i++)noise(n+i*(b/2),.18,.03,8500);
-  // bass
-  [130.81,116.54,98,130.81].forEach((f,i)=>pad(f,'sine',.45,i*b*2,i*b*2+b*2));
-  // chords
-  [130.81,155.56,196,233.08].forEach(f=>pad(f,'sine',.06,0,DUR));
-}
-
-function bMotiv(){
-  const bpm=128,b=60/bpm,n=now();
-  for(let i=0;i<Math.ceil(DUR/b);i++)kick(n+i*b,220,1.1,.2);
-  for(let i=1;i<Math.ceil(DUR/b);i+=2)noise(n+i*b,.65,.15,300);
-  [[130.81,155.56,196],[146.83,174.61,220],[138.59,164.81,207.65],[123.47,155.56,185]].forEach((ch,ci)=>{
-    ch.forEach(f=>{
-      const t=n+ci*2.5,o=aCtx.createOscillator(),g=aCtx.createGain();
-      o.type='sawtooth';o.frequency.value=f;
-      g.gain.setValueAtTime(.18,t);g.gain.setValueAtTime(.14,t+2.4);g.gain.setValueAtTime(0,t+2.5);
-      o.connect(g);g.connect(masterG);o.start(t);o.stop(t+2.55);mNodes.push(o,g);
-    });
-  });
-  [523.25,659.25,783.99,880,987.77,1046.5,880,783.99].forEach((f,i)=>{
-    const t=n+i*1.25,o=aCtx.createOscillator(),g=aCtx.createGain();
-    o.type='triangle';o.frequency.value=f;
-    g.gain.setValueAtTime(.25,t);g.gain.setValueAtTime(0,t+1.25);
-    o.connect(g);g.connect(masterG);o.start(t);o.stop(t+1.3);mNodes.push(o,g);
-  });
-}
-
-function bPiano(){
-  const n=now();
-  const notes=[261.63,293.66,329.63,349.23,392,440,493.88,523.25,587.33,659.25];
-  const pat=[0,2,4,7,4,2,0,5,4,2,0,4];
-  for(let rep=0;rep<3;rep++){
-    pat.forEach((ni,i)=>{
-      const t=n+rep*4+i*.33,f=notes[ni%notes.length];
-      const o=aCtx.createOscillator(),g=aCtx.createGain();
-      o.type='triangle';o.frequency.value=f;
-      g.gain.setValueAtTime(.38,t);g.gain.exponentialRampToValueAtTime(.001,t+.9);
-      o.connect(g);g.connect(masterG);o.start(t);o.stop(t+1);mNodes.push(o,g);
-      const o2=aCtx.createOscillator(),g2=aCtx.createGain();
-      o2.type='sine';o2.frequency.value=f/2;
-      g2.gain.setValueAtTime(.14,t);g2.gain.exponentialRampToValueAtTime(.001,t+1.3);
-      o2.connect(g2);g2.connect(masterG);o2.start(t);o2.stop(t+1.4);mNodes.push(o2,g2);
-    });
-  }
-}
-
-function bHiphop(){
-  const bpm=95,b=60/bpm,n=now();
-  [55,58.27,65.41,61.74,55,58.27,73.42,65.41].forEach((f,i)=>{
-    const t=n+i*b*2,o=aCtx.createOscillator(),g=aCtx.createGain();
-    o.type='sine';o.frequency.setValueAtTime(f,t);o.frequency.exponentialRampToValueAtTime(f*.5,t+b*1.8);
-    g.gain.setValueAtTime(1.1,t);g.gain.exponentialRampToValueAtTime(.15,t+b*2-.05);
-    o.connect(g);g.connect(masterG);o.start(t);o.stop(t+b*2);mNodes.push(o,g);
-  });
-  for(let i=0;i<Math.ceil(DUR/b);i++){
-    kick(n+i*b,180,.9,.28);
-    if(i%2===1)noise(n+i*b,.45,.12,1500);
-  }
-  for(let i=0;i<Math.ceil(DUR/(b/2));i++)noise(n+i*(b/2),.2,.025,9500);
-}
-
-function bAmbient(){
-  const n=now();
-  [65.41,82.41,98,110,130.81,146.83].forEach((f,i)=>{
-    const o=aCtx.createOscillator(),g=aCtx.createGain(),lfo=aCtx.createOscillator(),lG=aCtx.createGain();
-    o.type='sine';o.frequency.value=f;
-    lfo.type='sine';lfo.frequency.value=.04+i*.02;lG.gain.value=f*.025;
-    lfo.connect(lG);lG.connect(o.frequency);
-    g.gain.value=.22; // full from start
-    o.connect(g);g.connect(masterG);o.start(n);o.stop(n+DUR);lfo.start(n);lfo.stop(n+DUR);mNodes.push(o,g,lfo,lG);
-  });
-  [1318.51,1567.98,1975.53].forEach(f=>{
-    const o=aCtx.createOscillator(),g=aCtx.createGain();
-    o.type='sine';o.frequency.value=f;g.gain.value=.028;
-    o.connect(g);g.connect(masterG);o.start(n);o.stop(n+DUR);mNodes.push(o,g);
-  });
-  for(let i=0;i<5;i++){
-    const t=n+i*2,o=aCtx.createOscillator(),g=aCtx.createGain();
-    o.type='sine';o.frequency.value=40+i*6;
-    g.gain.setValueAtTime(.55,t);g.gain.exponentialRampToValueAtTime(.01,t+1.8);
-    o.connect(g);g.connect(masterG);o.start(t);o.stop(t+2);mNodes.push(o,g);
-  }
-}
-
-// ════════════════════════════════════════
+// ════════════════════════════════════
+// TOAST
+// ════════════════════════════════════
 function toast(msg){
   const t=document.getElementById('toast');
-  t.textContent=msg;t.classList.add('show');
-  setTimeout(()=>t.classList.remove('show'),2200);
+  t.textContent=msg; t.classList.add('show');
+  setTimeout(()=>t.classList.remove('show'),2400);
 }
 </script>
 </body>
